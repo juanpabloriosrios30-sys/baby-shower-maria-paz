@@ -12,7 +12,7 @@ window.MP_CONFIG = {
     fechaISO: '2026-12-27T15:00:00-05:00',
     fechaTexto: 'domingo 27 de diciembre de 2026',
     horaTexto: '3:00 p. m.',
-    lugar: 'Caseta Comunal Santa Isabel, Dosquebradas',
-    mapa: 'https://maps.app.goo.gl/y3n3bf92ByqpvCCQA'
+    lugar: 'Caseta Comunal Laureles 2, Cuba, Pereira',
+    mapa: 'https://maps.app.goo.gl/Ww6pqRrfJarovf1c9'
   }
 };

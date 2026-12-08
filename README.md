@@ -1,6 +1,6 @@
 # Baby shower de María Paz
 
-Invitación de Stefania y Juan Pablo. Domingo 27 de diciembre de 2026 (nueva fecha), 3:00 p. m. (Colombia), Caseta Comunal Santa Isabel, Dosquebradas.
+Invitación de Stefania y Juan Pablo. Domingo 27 de diciembre de 2026 (nueva fecha), 3:00 p. m. (Colombia), Caseta Comunal Laureles 2, Cuba, Pereira.
 
 ## Probar en tu computador
 

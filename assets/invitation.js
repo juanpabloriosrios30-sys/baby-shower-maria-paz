@@ -12,13 +12,18 @@
     q('#mp-close').addEventListener('click',()=>{stopMusic();q('#mp-content').hidden=true;q('#mp-cover').hidden=false;q('#mp-envelope').classList.remove('mp-opening')});
     function countdown(){let left=Math.max(0,Math.floor((new Date((window.MP_CONFIG&&MP_CONFIG.evento.fechaISO)||'2026-12-27T15:00:00-05:00').getTime()-Date.now())/1000));const days=Math.floor(left/86400);left%=86400;const hours=Math.floor(left/3600);left%=3600;const minutes=Math.floor(left/60),seconds=left%60;[['days',days],['hours',hours],['minutes',minutes],['seconds',seconds]].forEach(([k,v])=>q('#mp-'+k).textContent=String(v).padStart(2,'0'))}countdown();setInterval(countdown,1000);
     q('#mp-hearts').addEventListener('click',event=>{const b=event.target.closest('button[data-wish]');if(!b)return;b.textContent='♥';b.setAttribute('aria-pressed','true');q('#mp-wish-text').textContent=b.dataset.wish});
-    q('#mp-calendar').addEventListener('click',()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maria Paz//Baby Shower//ES','BEGIN:VEVENT','UID:maria-paz-babyshower-20261206','SEQUENCE:1','DTSTAMP:20261208T000000Z','DTSTART:20261227T200000Z','SUMMARY:Baby shower de María Paz','LOCATION:Caseta Comunal Santa Isabel\\, Dosquebradas\\, Risaralda','DESCRIPTION:Con Stefania y Juan Pablo. Ubicación: https://maps.app.goo.gl/y3n3bf92ByqpvCCQA','END:VEVENT','END:VCALENDAR'].join('\r\n');const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='baby-shower-maria-paz.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)});
+    q('#mp-calendar').addEventListener('click',()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maria Paz//Baby Shower//ES','BEGIN:VEVENT','UID:maria-paz-babyshower-20261206','SEQUENCE:2','DTSTAMP:20261208T000000Z','DTSTART:20261227T200000Z','SUMMARY:Baby shower de María Paz','LOCATION:Caseta Comunal Laureles 2\\, Cuba\\, Pereira\\, Risaralda','DESCRIPTION:Con Stefania y Juan Pablo. Ubicación: https://maps.app.goo.gl/Ww6pqRrfJarovf1c9','END:VEVENT','END:VCALENDAR'].join('\r\n');const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='baby-shower-maria-paz.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)});
   })();
   
 // ===== Confirmación de asistencia (RSVP) =====
 (()=>{
   const cfg=window.MP_CONFIG||{};const $=id=>document.getElementById(id);
-  if(!cfg.rsvpUrl&&!cfg.whatsappAnfitrion){$('mp-rsvp-section').hidden=true;const l=document.querySelector('a[href="#mp-rsvp-section"]');if(l)l.hidden=true;return}
+  if(!cfg.rsvpUrl&&!cfg.whatsappAnfitrion){$('mp-rsvp-section').hidden=true;document.querySelectorAll('a[href="#mp-rsvp-section"]').forEach(l=>l.hidden=true);return}
+  // Botón flotante: visible mientras se recorre la invitación, oculto al llegar al formulario o al confirmar
+  const flotante=$('mp-rsvp-float');let confirmado=false,enFormulario=false;
+  const syncFlotante=()=>flotante.classList.toggle('mp-float-on',!confirmado&&!enFormulario&&!$('mp-content').hidden&&window.scrollY>250);
+  if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{enFormulario=e.isIntersecting;syncFlotante()}).observe($('mp-rsvp-section'));
+  window.addEventListener('scroll',syncFlotante,{passive:true});
   const form=$('mp-rsvp'),status=$('mp-r-status'),send=$('mp-r-send');
   const waLink=d=>'https://wa.me/'+cfg.whatsappAnfitrion+'?text='+encodeURIComponent(`Hola, soy ${d.nombre}. Confirmo mi asistencia al baby shower de María Paz: vamos ${d.personas} persona${d.personas>1?'s':''}.`);
   form.addEventListener('submit',async e=>{
@@ -30,7 +35,7 @@
     try{const r=await fetch(cfg.rsvpUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});ok=r.ok}
     catch(err){try{await fetch(cfg.rsvpUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});ok=true}catch(e2){}}
     send.disabled=false;
-    if(ok){status.textContent=`¡Gracias, ${d.nombre}! Quedó guardada tu confirmación. Te esperamos 💕`;form.reset()}
+    if(ok){status.textContent=`¡Gracias, ${d.nombre}! Quedó guardada tu confirmación. Te esperamos 💕`;form.reset();confirmado=true;syncFlotante()}
     else if(cfg.whatsappAnfitrion){status.textContent='No pudimos guardarla aquí. ';const a=document.createElement('a');a.href=waLink(d);a.className='mp-r-wa';a.textContent='Confirma por WhatsApp';status.append(a)}
     else status.textContent='No pudimos guardar tu confirmación. Intenta de nuevo en un momento.';
   });

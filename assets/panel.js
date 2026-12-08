@@ -11,7 +11,7 @@ Te escribimos Stefania y Juan Pablo. El baby shower de María Paz tiene *NUEVA F
 
 📅 Domingo 27 de diciembre de 2026
 🕒 3:00 p. m.
-📍 Caseta Comunal Santa Isabel, Dosquebradas
+📍 Caseta Comunal Laureles 2, Cuba, Pereira
 
 Por favor confírmanos tu asistencia en este enlace 👉 ${LINK}
 
