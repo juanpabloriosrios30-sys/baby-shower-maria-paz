@@ -24,7 +24,7 @@
   
   
   <section class="mp-cover" id="mp-cover">
-    <p class="mp-eyebrow" id="mp-greeting">Una dulce espera</p>
+    <p class="mp-eyebrow">Una dulce espera</p>
     <h2 class="mp-serif">María Paz</h2>
     <p class="mp-sub">Un pequeño milagro, un inmenso amor.</p>
     <img class="mp-bear mp-bear-cover" src="assets/osita.webp" alt="Osita de peluche con un lazo rosa">
@@ -51,11 +51,8 @@
     <section class="mp-section mp-rsvp" id="mp-rsvp-section"><p class="mp-eyebrow">¿Nos acompañas?</p><h2>Confirma tu<br>asistencia</h2><p class="mp-note">Cuéntanos antes del 22 de diciembre para prepararlo todo con mucho cariño.</p>
       <form id="mp-rsvp" class="mp-form" novalidate>
         <label>Tu nombre<input name="nombre" id="mp-r-nombre" autocomplete="name" required maxlength="80"></label>
-        <label>Tu celular (opcional)<input name="telefono" id="mp-r-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
-        <fieldset><legend>¿Vas a asistir?</legend><label class="mp-radio"><input type="radio" name="asiste" value="Sí" checked> ¡Sí, allí estaré!</label><label class="mp-radio"><input type="radio" name="asiste" value="No"> No podré ir</label></fieldset>
-        <label id="mp-r-acomp-wrap">¿Cuántas personas en total (contándote)?<input name="personas" id="mp-r-personas" type="number" min="1" max="10" value="1"></label>
-        <label>Un mensaje para María Paz (opcional)<textarea name="mensaje" rows="3" maxlength="400"></textarea></label>
-        <button type="submit" class="mp-button cursor-interaction" id="mp-r-send">Enviar confirmación <i data-lucide="send" aria-hidden="true"></i></button>
+        <label>¿Cuántas personas van (contándote)?<input name="personas" id="mp-r-personas" type="number" inputmode="numeric" min="1" max="10" value="1" required></label>
+        <button type="submit" class="mp-button cursor-interaction" id="mp-r-send">Confirmar asistencia <i data-lucide="send" aria-hidden="true"></i></button>
         <p id="mp-r-status" class="mp-r-status" role="status" aria-live="polite"></p>
       </form>
     </section>

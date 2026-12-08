@@ -75,12 +75,8 @@ html{scroll-behavior:smooth}body{margin:0;background:#f3e6e2}#mp-invitation{max-
 #mp-invitation .mp-rsvp{background:#fbf3ef}
 #mp-invitation .mp-form{max-width:420px;margin:0 auto;display:grid;gap:16px;text-align:left}
 #mp-invitation .mp-form label{display:grid;gap:6px;font-size:14px;color:#54383b;font-weight:500}
-#mp-invitation .mp-form input:not([type=radio]),#mp-invitation .mp-form textarea{font:inherit;font-weight:400;font-size:16px;color:#3e292b;background:#fffaf5;border:1px solid #c6a5a5;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
-#mp-invitation .mp-form input:focus-visible,#mp-invitation .mp-form textarea:focus-visible{outline:3px solid #713744;outline-offset:2px}
-#mp-invitation .mp-form fieldset{border:1px solid #dcc3bd;border-radius:12px;padding:10px 14px;margin:0;display:grid;gap:4px}
-#mp-invitation .mp-form legend{font-size:14px;color:#54383b;font-weight:500;padding:0 6px}
-#mp-invitation .mp-form .mp-radio{display:flex;align-items:center;gap:10px;font-weight:400;min-height:40px}
-#mp-invitation .mp-form .mp-radio input{width:19px;height:19px;accent-color:#914557}
+#mp-invitation .mp-form input{font:inherit;font-weight:400;font-size:16px;color:#3e292b;background:#fffaf5;border:1px solid #c6a5a5;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+#mp-invitation .mp-form input:focus-visible{outline:3px solid #713744;outline-offset:2px}
 #mp-invitation .mp-form .mp-button{justify-self:center;margin-top:4px}
 #mp-invitation .mp-form .mp-button:disabled{opacity:.6;cursor:wait}
 #mp-invitation .mp-r-status{text-align:center;font-size:15px;color:#50383b;min-height:24px;margin:0;line-height:1.6}

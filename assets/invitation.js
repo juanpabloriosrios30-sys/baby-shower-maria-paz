@@ -15,31 +15,24 @@
     q('#mp-calendar').addEventListener('click',()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maria Paz//Baby Shower//ES','BEGIN:VEVENT','UID:maria-paz-babyshower-20261206','SEQUENCE:1','DTSTAMP:20261208T000000Z','DTSTART:20261227T200000Z','SUMMARY:Baby shower de María Paz','LOCATION:Caseta Comunal Santa Isabel\\, Dosquebradas\\, Risaralda','DESCRIPTION:Con Stefania y Juan Pablo. Ubicación: https://maps.app.goo.gl/y3n3bf92ByqpvCCQA','END:VEVENT','END:VCALENDAR'].join('\r\n');const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='baby-shower-maria-paz.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)});
   })();
   
-// ===== Saludo personalizado y confirmación de asistencia (RSVP) =====
+// ===== Confirmación de asistencia (RSVP) =====
 (()=>{
   const cfg=window.MP_CONFIG||{};const $=id=>document.getElementById(id);
-  const params=new URLSearchParams(location.search);const invitado=(params.get('invitado')||'').trim().slice(0,80);
-  if(invitado){$('mp-greeting').textContent='Hola, '+invitado;$('mp-r-nombre').value=invitado}
-  const tel=(params.get('tel')||'').replace(/[^\d]/g,'').slice(0,15);if(tel)$('mp-r-tel').value=tel;
   if(!cfg.rsvpUrl&&!cfg.whatsappAnfitrion){$('mp-rsvp-section').hidden=true;const l=document.querySelector('a[href="#mp-rsvp-section"]');if(l)l.hidden=true;return}
   const form=$('mp-rsvp'),status=$('mp-r-status'),send=$('mp-r-send');
-  const syncPersonas=()=>{$('mp-r-acomp-wrap').hidden=form.asiste.value!=='Sí'};form.addEventListener('change',syncPersonas);syncPersonas();
-  function whatsappText(d){return `Hola, soy ${d.nombre}. ${d.asiste==='Sí'?`Confirmo mi asistencia al baby shower de María Paz (${d.personas} persona${d.personas>1?'s':''}).`:'Lamentablemente no podré asistir al baby shower de María Paz.'}${d.mensaje?`\nMensaje: ${d.mensaje}`:''}`}
+  const waLink=d=>'https://wa.me/'+cfg.whatsappAnfitrion+'?text='+encodeURIComponent(`Hola, soy ${d.nombre}. Confirmo mi asistencia al baby shower de María Paz: vamos ${d.personas} persona${d.personas>1?'s':''}.`);
   form.addEventListener('submit',async e=>{
     e.preventDefault();
-    const d={nombre:form.nombre.value.trim(),telefono:form.telefono.value.replace(/[^\d+]/g,''),asiste:form.asiste.value,personas:form.asiste.value==='Sí'?Math.min(10,Math.max(1,parseInt(form.personas.value,10)||1)):0,mensaje:form.mensaje.value.trim(),origen:invitado?'enlace personal':'invitación'};
+    const d={nombre:form.nombre.value.trim(),personas:Math.min(10,Math.max(1,parseInt(form.personas.value,10)||1))};
     if(!d.nombre){status.textContent='Escribe tu nombre, por favor.';form.nombre.focus();return}
-    send.disabled=true;status.textContent='Enviando…';let ok=false;
-    if(cfg.rsvpUrl){
-      const body=JSON.stringify(d);
-      try{const r=await fetch(cfg.rsvpUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});ok=r.ok}
-      catch(err){try{await fetch(cfg.rsvpUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});ok=true}catch(e2){ok=false}}
-    }
+    if(!cfg.rsvpUrl){location.href=waLink(d);return}
+    send.disabled=true;status.textContent='Enviando…';let ok=false;const body=JSON.stringify(d);
+    try{const r=await fetch(cfg.rsvpUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});ok=r.ok}
+    catch(err){try{await fetch(cfg.rsvpUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});ok=true}catch(e2){}}
     send.disabled=false;
-    if(ok){status.textContent=d.asiste==='Sí'?'¡Gracias! Tu confirmación quedó guardada. Te esperamos 💕':'Gracias por avisarnos. ¡Te vamos a extrañar!';form.querySelector('textarea').value='';}
-    else if(cfg.whatsappAnfitrion){status.textContent='Abriendo WhatsApp para enviar tu confirmación…';window.open('https://wa.me/'+cfg.whatsappAnfitrion+'?text='+encodeURIComponent(whatsappText(d)),'_blank','noopener')}
-    else{status.textContent='No pudimos guardar tu confirmación. Intenta de nuevo en un momento.'}
-    if(ok&&cfg.whatsappAnfitrion){const a=document.createElement('a');a.href='https://wa.me/'+cfg.whatsappAnfitrion+'?text='+encodeURIComponent(whatsappText(d));a.target='_blank';a.rel='noopener';a.className='mp-r-wa';a.textContent='Avisar también por WhatsApp';status.append(document.createElement('br'),a)}
+    if(ok){status.textContent=`¡Gracias, ${d.nombre}! Quedó guardada tu confirmación. Te esperamos 💕`;form.reset()}
+    else if(cfg.whatsappAnfitrion){status.textContent='No pudimos guardarla aquí. ';const a=document.createElement('a');a.href=waLink(d);a.className='mp-r-wa';a.textContent='Confirma por WhatsApp';status.append(a)}
+    else status.textContent='No pudimos guardar tu confirmación. Intenta de nuevo en un momento.';
   });
 })();
 if(window.lucide)lucide.createIcons();

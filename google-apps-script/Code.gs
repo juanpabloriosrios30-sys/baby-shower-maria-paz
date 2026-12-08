@@ -3,15 +3,15 @@
  *
  * 1. Crea una Hoja de cálculo de Google → Extensiones → Apps Script.
  * 2. Pega este archivo completo en Code.gs.
- * 3. Cambia CLAVE_ADMIN por una clave tuya (la usarás en admin.html).
+ * 3. Cambia CLAVE_ADMIN por una clave tuya (la usarás en el panel).
  * 4. Implementar → Nueva implementación → Tipo: Aplicación web
  *      Ejecutar como: Yo · Quién tiene acceso: Cualquier persona
  * 5. Copia la URL que termina en /exec y pégala en assets/config.js (rsvpUrl)
- *    y en el panel admin.html.
+ *    y en el panel (panel.html).
  */
 const CLAVE_ADMIN = 'cambia-esta-clave';
 const HOJA = 'Confirmaciones';
-const COLUMNAS = ['Fecha registro', 'Nombre', 'Teléfono', 'Asiste', 'Personas', 'Mensaje', 'Origen'];
+const COLUMNAS = ['Fecha registro', 'Nombre', 'Personas'];
 
 function hoja_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -47,11 +47,7 @@ function doPost(e) {
       hoja_().appendRow([
         new Date(),
         nombre,
-        limpiar_(d.telefono, 20),
-        d.asiste === 'No' ? 'No' : 'Sí',
-        Math.max(0, Math.min(10, parseInt(d.personas, 10) || 0)),
-        limpiar_(d.mensaje, 400),
-        limpiar_(d.origen, 40)
+        Math.max(1, Math.min(10, parseInt(d.personas, 10) || 1))
       ]);
     } finally {
       lock.releaseLock();
@@ -69,7 +65,7 @@ function doGet(e) {
   const filas = valores.slice(1).map(function (r) {
     return {
       fecha: r[0] instanceof Date ? r[0].toISOString() : String(r[0]),
-      nombre: r[1], telefono: String(r[2]), asiste: r[3], personas: r[4], mensaje: r[5], origen: r[6]
+      nombre: r[1], personas: r[2]
     };
   });
   return json_({ ok: true, filas: filas });

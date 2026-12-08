@@ -57,12 +57,12 @@ La fecha aparece en el HTML, en `assets/config.js` (cuenta regresiva y mensajes)
 
 El `noindex` pide a los buscadores no indexar; no protege el acceso a una página pública.
 
-## Confirmación de asistencia (RSVP) → Google Sheets / Excel
+## Confirmación de asistencia → Google Sheets / Excel
 
-La sección «Confirma tu asistencia» permanece oculta hasta configurar al menos una opción en `assets/config.js`:
+Cualquier persona que abra la invitación puede confirmar con su nombre y el número de personas que asistirán. La sección permanece oculta hasta configurar al menos una opción en `assets/config.js`:
 
-- `whatsappAnfitrion`: tu número con indicativo, sin `+` (ej. `573001234567`). El invitado envía su confirmación por WhatsApp.
-- `rsvpUrl`: cada confirmación se guarda como una fila de una Hoja de cálculo de Google, que puedes descargar como Excel (**Archivo → Descargar → Microsoft Excel**) o desde el panel.
+- `rsvpUrl` (recomendado): cada confirmación se guarda como una fila de una Hoja de cálculo de Google, que puedes descargar como Excel.
+- `whatsappAnfitrion`: tu número con indicativo, sin `+` (ej. `573001234567`). Si no hay `rsvpUrl`, el invitado envía la confirmación por WhatsApp. Si hay `rsvpUrl`, es el respaldo cuando falla el guardado.
 
 Para crear `rsvpUrl`:
 
@@ -71,19 +71,15 @@ Para crear `rsvpUrl`:
 3. Selecciona **Implementar → Nueva implementación → Aplicación web**, con **Ejecutar como: Yo** y **Quién tiene acceso: Cualquier persona**. Autoriza los permisos.
 4. Copia la URL que termina en `/exec` y pégala en `rsvpUrl` de `assets/config.js`. Después súbelo a GitHub.
 
-Si modificas `Code.gs`, usa **Implementar → Administrar implementaciones → Editar → Nueva versión** para mantener la misma URL.
+## Panel de los anfitriones (`panel.html`)
 
-## Panel para enviar mensajes por WhatsApp (`admin.html`)
+Ábrelo desde tu celular en `https://babyshowermariapaz.online/panel.html`. No hay enlaces a esta página desde la invitación.
 
-Ábrelo en `https://babyshowermariapaz.online/admin.html`, de preferencia desde el celular que tiene tu WhatsApp. La lista de invitados, el mensaje y las claves se guardan solo en ese navegador; no se publican.
+- **Mensaje**: un mismo texto para todos, con el aviso de la nueva fecha y el enlace de la invitación. Puedes editarlo.
+- **Enviar por WhatsApp**: agrega tus contactos o pega una lista con el formato `Nombre, celular`. Cada botón abre WhatsApp con el mensaje escrito; solo falta pulsar enviar. **Enviar al siguiente pendiente** recorre la lista uno por uno.
+- **Confirmaciones**: escribe la clave de `Code.gs` para ver quién confirmó y el total de personas, y para descargar el Excel.
 
-1. **Mensaje**: incluye por defecto el aviso de la nueva fecha. `{nombre}` y `{link}` se personalizan para cada invitado. El enlace abre la invitación con un saludo y el formulario de confirmación precargado.
-2. **Invitados**: agrega invitados uno por uno, pega una lista con el formato `Nombre, celular` o importa un Excel con el nombre en la columna A y el celular en la columna B. Los celulares de 10 dígitos se guardan como números de Colombia (+57).
-3. **Enviar**: el botón **WhatsApp** abre el chat con el mensaje ya escrito; solo falta pulsar enviar. **Enviar al siguiente pendiente** recorre la lista uno por uno.
-4. **Evolution API** (opcional): si tienes un servidor de Evolution, configura URL, instancia y API key en la sección 4. El panel enviará los mensajes automáticamente, uno por uno, con pausas para no parecer spam. El servidor debe permitir CORS (`CORS_ORIGIN=*`, que es su valor predeterminado).
-5. **Confirmaciones**: con la URL de Apps Script y tu clave, el panel muestra quién confirmó, lo cruza con tu lista y permite descargar ambas en Excel.
-
-Nota: `admin.html` es público, pero sin tu clave no muestra ningún dato. Evita guardar la API key de Evolution en un computador compartido.
+La lista de contactos y el mensaje se guardan solo en el navegador donde los escribes. Las confirmaciones están en tu Google Sheet y únicamente pueden verse con la clave.
 
 ## Documentación oficial
 

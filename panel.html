@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#914557">
+  <title>Panel de invitados</title>
+  <link rel="icon" type="image/webp" href="assets/osita.webp">
+  <link rel="stylesheet" href="assets/panel.css">
+  <script src="assets/config.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+  <script src="assets/panel.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <h1>Baby shower de María Paz · Panel</h1>
+  <p>Solo para Stefania y Juan Pablo. Tu lista y tu mensaje se guardan únicamente en este navegador.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1 · Mensaje</h2>
+    <p class="help">Es el mismo mensaje para todos. El enlace lleva a la invitación, donde cada persona escribe su nombre y cuántas personas van.</p>
+    <textarea id="plantilla" rows="9"></textarea>
+    <div class="row"><button type="button" id="restaurar" class="ghost">Restaurar mensaje original</button></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Enviar por WhatsApp</h2>
+    <form id="add" class="row add">
+      <input id="add-nombre" placeholder="Nombre" required maxlength="80" autocomplete="off">
+      <input id="add-tel" placeholder="Celular (ej. 3001234567)" inputmode="tel" required maxlength="20" autocomplete="off">
+      <button type="submit">Agregar</button>
+    </form>
+    <details>
+      <summary>Pegar varios contactos a la vez</summary>
+      <p class="help">Uno por línea: <code>Nombre, celular</code></p>
+      <textarea id="bulk" rows="5" placeholder="Tía Marta, 3001234567&#10;Carlos, 3109876543"></textarea>
+      <div class="row"><button type="button" id="bulk-add">Agregar lista</button></div>
+    </details>
+    <div class="stats" id="stats"></div>
+    <div class="row"><button type="button" id="siguiente">Enviar al siguiente pendiente</button></div>
+    <ul class="lista" id="lista"></ul>
+    <p class="empty" id="vacio">Agrega tus contactos para enviarles el mensaje uno por uno.</p>
+  </section>
+
+  <section class="card">
+    <h2>3 · Confirmaciones</h2>
+    <form id="clave-form" class="row add">
+      <input id="clave" type="password" placeholder="Clave del panel" autocomplete="current-password">
+      <button type="submit">Ver confirmaciones</button>
+    </form>
+    <p id="conf-estado" class="status" role="status" aria-live="polite"></p>
+    <div class="stats" id="conf-stats"></div>
+    <div class="table-wrap" id="conf-wrap" hidden>
+      <table>
+        <thead><tr><th>Nombre</th><th>Personas</th><th>Fecha</th></tr></thead>
+        <tbody id="conf-tabla"></tbody>
+      </table>
+    </div>
+    <div class="row"><button type="button" id="exportar" class="ghost" hidden>Descargar en Excel</button></div>
+  </section>
+</main>
+</body>
+</html>
