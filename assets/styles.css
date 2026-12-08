@@ -70,3 +70,18 @@
     @media(max-width:380px){#mp-invitation .mp-cover{min-height:620px}#mp-invitation .mp-arch{padding:28px 13px}#mp-invitation .mp-hero h1{font-size:64px}#mp-invitation .mp-hero{padding-left:24px;padding-right:24px}#mp-invitation .mp-bear{width:165px}#mp-invitation .mp-bear-cover{width:100px}#mp-invitation .mp-date{gap:12px}#mp-invitation .mp-date .mp-six{padding:0 14px}#mp-invitation .mp-date .mp-side{font-size:12px}#mp-invitation .mp-section h2{font-size:30px}}
   
 html{scroll-behavior:smooth}body{margin:0;background:#f3e6e2}#mp-invitation{max-width:760px;margin:0 auto;border-radius:0;min-height:100vh}button,a,label{cursor:pointer}#mp-invitation svg{width:20px;height:20px;flex-shrink:0}#mp-invitation .mp-cover{min-height:100svh}#mp-invitation section[id]{scroll-margin-top:20px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Confirmación de asistencia ===== */
+#mp-invitation .mp-rsvp{background:#fbf3ef}
+#mp-invitation .mp-form{max-width:420px;margin:0 auto;display:grid;gap:16px;text-align:left}
+#mp-invitation .mp-form label{display:grid;gap:6px;font-size:14px;color:#54383b;font-weight:500}
+#mp-invitation .mp-form input:not([type=radio]),#mp-invitation .mp-form textarea{font:inherit;font-weight:400;font-size:16px;color:#3e292b;background:#fffaf5;border:1px solid #c6a5a5;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+#mp-invitation .mp-form input:focus-visible,#mp-invitation .mp-form textarea:focus-visible{outline:3px solid #713744;outline-offset:2px}
+#mp-invitation .mp-form fieldset{border:1px solid #dcc3bd;border-radius:12px;padding:10px 14px;margin:0;display:grid;gap:4px}
+#mp-invitation .mp-form legend{font-size:14px;color:#54383b;font-weight:500;padding:0 6px}
+#mp-invitation .mp-form .mp-radio{display:flex;align-items:center;gap:10px;font-weight:400;min-height:40px}
+#mp-invitation .mp-form .mp-radio input{width:19px;height:19px;accent-color:#914557}
+#mp-invitation .mp-form .mp-button{justify-self:center;margin-top:4px}
+#mp-invitation .mp-form .mp-button:disabled{opacity:.6;cursor:wait}
+#mp-invitation .mp-r-status{text-align:center;font-size:15px;color:#50383b;min-height:24px;margin:0;line-height:1.6}
+#mp-invitation .mp-r-wa{color:#713744;font-weight:500}
