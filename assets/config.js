@@ -3,7 +3,7 @@
 window.MP_CONFIG = {
   // URL de la "Aplicación web" de Google Apps Script (ver README, sección RSVP).
   // Mientras esté vacía, las confirmaciones se envían solo por WhatsApp.
-  rsvpUrl: '',
+  rsvpUrl: 'https://script.google.com/macros/s/AKfycbxGPmr9atmJhBHdqB82m2D77aQvP6J0DQD2V894hUXi2feP--gUudT5u8Vc60raqCVvqg/exec',
 
   // Número de WhatsApp que recibe las confirmaciones (con indicativo, sin +). Ej: '573001234567'
   whatsappAnfitrion: '',
